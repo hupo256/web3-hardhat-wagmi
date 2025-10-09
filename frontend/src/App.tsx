@@ -1,4 +1,3 @@
-import "./App.css";
 import { useAccount, useReadContract, useWriteContract } from "wagmi";
 import counterMeta from "./contracts/Counter.json";
 import { ConnectButton } from "@rainbow-me/rainbowkit";
@@ -20,19 +19,46 @@ function App() {
   const { writeContractAsync, isPending } = useWriteContract();
 
   return (
-    <>
-      <div style={{ display: "flex", justifyContent: "flex-end" }}>
+    <div className="mx-auto max-w-5xl p-6">
+      <div className="flex justify-end">
         <ConnectButton />
       </div>
-      <h1>Counter DApp</h1>
-      <p>合约地址: {CONTRACT_ADDRESS}</p>
-      <p>账户: {isConnected ? address : "未连接（使用 Hardhat 本地区块链）"}</p>
-      <div className="card" style={{ display: "flex", gap: 12 }}>
-        <button onClick={() => refetch()} disabled={loadingRead}>
+
+      <h1 className="mt-6 text-center text-3xl font-semibold tracking-tight">
+        Counter DApp
+      </h1>
+      <div className="mt-4 space-y-1 text-center text-sm text-neutral-600">
+        <p>
+          合约地址:{" "}
+          <span className="font-mono text-neutral-800">{CONTRACT_ADDRESS}</span>
+        </p>
+        <p>
+          账户:{" "}
+          {isConnected ? (
+            <span className="font-mono text-emerald-600">{address}</span>
+          ) : (
+            <span className="text-neutral-500">
+              未连接（使用 Hardhat 本地区块链）
+            </span>
+          )}
+        </p>
+      </div>
+
+      <div className="mt-8 flex flex-wrap items-center justify-center gap-3 rounded-xl border border-neutral-200 bg-white/60 p-6 shadow-sm backdrop-blur">
+        <button
+          className="inline-flex items-center justify-center rounded-lg border border-neutral-300 bg-white px-4 py-2 text-sm font-medium text-neutral-800 hover:bg-neutral-50 disabled:cursor-not-allowed disabled:opacity-60"
+          onClick={() => refetch()}
+          disabled={loadingRead}
+        >
           读取 current
         </button>
-        <span>当前值: {current?.toString?.() ?? "..."}</span>
+
+        <span className="px-3 text-base font-medium text-neutral-800">
+          当前值: {current?.toString?.() ?? "..."}
+        </span>
+
         <button
+          className="inline-flex items-center justify-center rounded-lg bg-emerald-600 px-4 py-2 text-sm font-semibold text-white hover:bg-emerald-700 disabled:cursor-not-allowed disabled:opacity-60"
           disabled={isPending}
           onClick={async () => {
             await writeContractAsync({
@@ -44,9 +70,11 @@ function App() {
             await refetch();
           }}
         >
-          increment
+          add ++
         </button>
+
         <button
+          className="inline-flex items-center justify-center rounded-lg bg-rose-600 px-4 py-2 text-sm font-semibold text-white hover:bg-rose-700 disabled:cursor-not-allowed disabled:opacity-60"
           disabled={isPending}
           onClick={async () => {
             await writeContractAsync({
@@ -58,9 +86,11 @@ function App() {
             await refetch();
           }}
         >
-          decrement
+          minus --
         </button>
+
         <button
+          className="inline-flex items-center justify-center rounded-lg bg-neutral-800 px-4 py-2 text-sm font-semibold text-white hover:bg-neutral-900 disabled:cursor-not-allowed disabled:opacity-60"
           disabled={isPending}
           onClick={async () => {
             await writeContractAsync({
@@ -75,7 +105,7 @@ function App() {
           reset
         </button>
       </div>
-    </>
+    </div>
   );
 }
 
