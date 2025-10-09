@@ -1,11 +1,10 @@
 import "./App.css";
 import { useAccount, useReadContract, useWriteContract } from "wagmi";
 import counterMeta from "./contracts/Counter.json";
-import { formatEther } from "viem";
 import { ConnectButton } from "@rainbow-me/rainbowkit";
 
-const CONTRACT_ADDRESS = (counterMeta as any).address as `0x${string}`;
-const ABI = (counterMeta as any).abi;
+const CONTRACT_ADDRESS = (counterMeta as { address: `0x${string}` }).address;
+const ABI = (counterMeta as { abi: unknown }).abi;
 
 function App() {
   const { address, isConnected } = useAccount();
@@ -15,7 +14,7 @@ function App() {
     isLoading: loadingRead,
   } = useReadContract({
     address: CONTRACT_ADDRESS,
-    abi: ABI,
+    abi: ABI as readonly unknown[],
     functionName: "current",
   });
   const { writeContractAsync, isPending } = useWriteContract();
@@ -38,8 +37,9 @@ function App() {
           onClick={async () => {
             await writeContractAsync({
               address: CONTRACT_ADDRESS,
-              abi: ABI,
+              abi: ABI as readonly unknown[],
               functionName: "increment",
+              args: [],
             });
             await refetch();
           }}
@@ -51,8 +51,9 @@ function App() {
           onClick={async () => {
             await writeContractAsync({
               address: CONTRACT_ADDRESS,
-              abi: ABI,
+              abi: ABI as readonly unknown[],
               functionName: "decrement",
+              args: [],
             });
             await refetch();
           }}
@@ -64,8 +65,9 @@ function App() {
           onClick={async () => {
             await writeContractAsync({
               address: CONTRACT_ADDRESS,
-              abi: ABI,
+              abi: ABI as readonly unknown[],
               functionName: "reset",
+              args: [],
             });
             await refetch();
           }}
