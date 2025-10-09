@@ -2,8 +2,8 @@
   "_format": "hh-sol-cache-2",
   "files": {
     "/Users/aven/aven/hardhat/contracts/Counter.sol": {
-      "lastModificationDate": 1760005454361,
-      "contentHash": "dfd16601637a26d9ea6aebcb1e77b3bc",
+      "lastModificationDate": 1760006859393,
+      "contentHash": "5acb145c2b01dfc9864649a13e424e88",
       "sourceName": "contracts/Counter.sol",
       "solcConfig": {
         "version": "0.8.24",

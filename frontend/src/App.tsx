@@ -2,6 +2,7 @@ import "./App.css";
 import { useAccount, useReadContract, useWriteContract } from "wagmi";
 import counterMeta from "./contracts/Counter.json";
 import { formatEther } from "viem";
+import { ConnectButton } from "@rainbow-me/rainbowkit";
 
 const CONTRACT_ADDRESS = (counterMeta as any).address as `0x${string}`;
 const ABI = (counterMeta as any).abi;
@@ -21,6 +22,9 @@ function App() {
 
   return (
     <>
+      <div style={{ display: "flex", justifyContent: "flex-end" }}>
+        <ConnectButton />
+      </div>
       <h1>Counter DApp</h1>
       <p>合约地址: {CONTRACT_ADDRESS}</p>
       <p>账户: {isConnected ? address : "未连接（使用 Hardhat 本地区块链）"}</p>
