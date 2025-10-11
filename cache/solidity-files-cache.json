@@ -2,8 +2,8 @@
   "_format": "hh-sol-cache-2",
   "files": {
     "/Users/aven/aven/hardhat/contracts/Counter.sol": {
-      "lastModificationDate": 1760006859393,
-      "contentHash": "5acb145c2b01dfc9864649a13e424e88",
+      "lastModificationDate": 1760012571534,
+      "contentHash": "dc157aa2a9bdfc5fa971f5a891e7ce96",
       "sourceName": "contracts/Counter.sol",
       "solcConfig": {
         "version": "0.8.24",
@@ -35,6 +35,78 @@
       ],
       "artifacts": [
         "Counter"
+      ]
+    },
+    "/Users/aven/aven/hardhat/contracts/Transfer.sol": {
+      "lastModificationDate": 1760183579450,
+      "contentHash": "26ccc700b1cf4339d1398bc2a44e7569",
+      "sourceName": "contracts/Transfer.sol",
+      "solcConfig": {
+        "version": "0.8.24",
+        "settings": {
+          "optimizer": {
+            "enabled": true,
+            "runs": 200
+          },
+          "evmVersion": "paris",
+          "outputSelection": {
+            "*": {
+              "*": [
+                "abi",
+                "evm.bytecode",
+                "evm.deployedBytecode",
+                "evm.methodIdentifiers",
+                "metadata"
+              ],
+              "": [
+                "ast"
+              ]
+            }
+          }
+        }
+      },
+      "imports": [],
+      "versionPragmas": [
+        "^0.8.0"
+      ],
+      "artifacts": [
+        "TransferableToken"
+      ]
+    },
+    "/Users/aven/aven/hardhat/contracts/ETHCounter.sol": {
+      "lastModificationDate": 1760188066722,
+      "contentHash": "2a022b54f0b207cb94169bdf10972c00",
+      "sourceName": "contracts/ETHCounter.sol",
+      "solcConfig": {
+        "version": "0.8.24",
+        "settings": {
+          "optimizer": {
+            "enabled": true,
+            "runs": 200
+          },
+          "evmVersion": "paris",
+          "outputSelection": {
+            "*": {
+              "*": [
+                "abi",
+                "evm.bytecode",
+                "evm.deployedBytecode",
+                "evm.methodIdentifiers",
+                "metadata"
+              ],
+              "": [
+                "ast"
+              ]
+            }
+          }
+        }
+      },
+      "imports": [],
+      "versionPragmas": [
+        "^0.8.24"
+      ],
+      "artifacts": [
+        "ETHCounter"
       ]
     }
   }

@@ -1,0 +1,16 @@
+node_modules
+dist
+build
+.turbo
+.next
+.cache
+coverage
+artifacts
+cache
+typechain-types
+frontend/node_modules
+frontend/dist
+frontend/build
+frontend/.cache
+
+

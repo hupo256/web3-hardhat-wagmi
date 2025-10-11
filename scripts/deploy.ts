@@ -16,7 +16,7 @@ async function main() {
     "artifacts",
     "contracts",
     "Counter.sol",
-    "Counter.json"
+    "Counter.json",
   );
   const outDir = path.join(__dirname, "..", "frontend", "src", "contracts");
   mkdirSync(outDir, { recursive: true });
@@ -27,11 +27,7 @@ async function main() {
     abi: require(artifactsPath).abi,
   };
 
-  writeFileSync(
-    path.join(outDir, "Counter.json"),
-    JSON.stringify(frontendMeta, null, 2),
-    "utf-8"
-  );
+  writeFileSync(path.join(outDir, "Counter.json"), JSON.stringify(frontendMeta, null, 2), "utf-8");
   console.log("Wrote frontend ABI at:", path.join(outDir, "Counter.json"));
 }
 
@@ -39,4 +35,3 @@ main().catch((error) => {
   console.error(error);
   process.exitCode = 1;
 });
-
