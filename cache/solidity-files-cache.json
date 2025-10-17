@@ -74,8 +74,8 @@
       ]
     },
     "/Users/aven/aven/hardhat/contracts/Lock.sol": {
-      "lastModificationDate": 1760440736321,
-      "contentHash": "c1cb65e98eb0b7fd92f452f7878ebcbd",
+      "lastModificationDate": 1760709262201,
+      "contentHash": "67f0f3f876aa62675aa57d77cf5cd84e",
       "sourceName": "contracts/Lock.sol",
       "solcConfig": {
         "version": "0.8.24",
@@ -103,7 +103,7 @@
       },
       "imports": [],
       "versionPragmas": [
-        "^0.8.20"
+        "^0.8.24"
       ],
       "artifacts": [
         "Lock"

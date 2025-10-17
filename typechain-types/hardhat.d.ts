@@ -29,14 +29,6 @@ declare module "hardhat/types/runtime" {
       name: "SimpleStorage",
       signerOrOptions?: ethers.Signer | FactoryOptions
     ): Promise<Contracts.SimpleStorage__factory>;
-    getContractFactory(
-      name: "TransferableToken",
-      signerOrOptions?: ethers.Signer | FactoryOptions
-    ): Promise<Contracts.TransferableToken__factory>;
-    getContractFactory(
-      name: "Transferable",
-      signerOrOptions?: ethers.Signer | FactoryOptions
-    ): Promise<Contracts.Transferable__factory>;
 
     getContractAt(
       name: "Counter",
@@ -58,16 +50,6 @@ declare module "hardhat/types/runtime" {
       address: string | ethers.Addressable,
       signer?: ethers.Signer
     ): Promise<Contracts.SimpleStorage>;
-    getContractAt(
-      name: "TransferableToken",
-      address: string | ethers.Addressable,
-      signer?: ethers.Signer
-    ): Promise<Contracts.TransferableToken>;
-    getContractAt(
-      name: "Transferable",
-      address: string | ethers.Addressable,
-      signer?: ethers.Signer
-    ): Promise<Contracts.Transferable>;
 
     deployContract(
       name: "Counter",
@@ -85,14 +67,6 @@ declare module "hardhat/types/runtime" {
       name: "SimpleStorage",
       signerOrOptions?: ethers.Signer | DeployContractOptions
     ): Promise<Contracts.SimpleStorage>;
-    deployContract(
-      name: "TransferableToken",
-      signerOrOptions?: ethers.Signer | DeployContractOptions
-    ): Promise<Contracts.TransferableToken>;
-    deployContract(
-      name: "Transferable",
-      signerOrOptions?: ethers.Signer | DeployContractOptions
-    ): Promise<Contracts.Transferable>;
 
     deployContract(
       name: "Counter",
@@ -114,16 +88,6 @@ declare module "hardhat/types/runtime" {
       args: any[],
       signerOrOptions?: ethers.Signer | DeployContractOptions
     ): Promise<Contracts.SimpleStorage>;
-    deployContract(
-      name: "TransferableToken",
-      args: any[],
-      signerOrOptions?: ethers.Signer | DeployContractOptions
-    ): Promise<Contracts.TransferableToken>;
-    deployContract(
-      name: "Transferable",
-      args: any[],
-      signerOrOptions?: ethers.Signer | DeployContractOptions
-    ): Promise<Contracts.Transferable>;
 
     // default types
     getContractFactory(
