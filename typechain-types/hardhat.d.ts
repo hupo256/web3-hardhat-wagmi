@@ -78,6 +78,10 @@ declare module "hardhat/types/runtime" {
       signerOrOptions?: ethers.Signer | FactoryOptions
     ): Promise<Contracts.MyNFT__factory>;
     getContractFactory(
+      name: "SimpleStorage",
+      signerOrOptions?: ethers.Signer | FactoryOptions
+    ): Promise<Contracts.SimpleStorage__factory>;
+    getContractFactory(
       name: "TransferableToken",
       signerOrOptions?: ethers.Signer | FactoryOptions
     ): Promise<Contracts.TransferableToken__factory>;
@@ -163,6 +167,11 @@ declare module "hardhat/types/runtime" {
       signer?: ethers.Signer
     ): Promise<Contracts.MyNFT>;
     getContractAt(
+      name: "SimpleStorage",
+      address: string | ethers.Addressable,
+      signer?: ethers.Signer
+    ): Promise<Contracts.SimpleStorage>;
+    getContractAt(
       name: "TransferableToken",
       address: string | ethers.Addressable,
       signer?: ethers.Signer
@@ -233,6 +242,10 @@ declare module "hardhat/types/runtime" {
       signerOrOptions?: ethers.Signer | DeployContractOptions
     ): Promise<Contracts.MyNFT>;
     deployContract(
+      name: "SimpleStorage",
+      signerOrOptions?: ethers.Signer | DeployContractOptions
+    ): Promise<Contracts.SimpleStorage>;
+    deployContract(
       name: "TransferableToken",
       signerOrOptions?: ethers.Signer | DeployContractOptions
     ): Promise<Contracts.TransferableToken>;
@@ -317,6 +330,11 @@ declare module "hardhat/types/runtime" {
       args: any[],
       signerOrOptions?: ethers.Signer | DeployContractOptions
     ): Promise<Contracts.MyNFT>;
+    deployContract(
+      name: "SimpleStorage",
+      args: any[],
+      signerOrOptions?: ethers.Signer | DeployContractOptions
+    ): Promise<Contracts.SimpleStorage>;
     deployContract(
       name: "TransferableToken",
       args: any[],

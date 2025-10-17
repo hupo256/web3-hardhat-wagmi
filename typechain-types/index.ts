@@ -38,5 +38,7 @@ export type { Lock } from "./contracts/Lock";
 export { Lock__factory } from "./factories/contracts/Lock__factory";
 export type { MyNFT } from "./contracts/MyNFT";
 export { MyNFT__factory } from "./factories/contracts/MyNFT__factory";
+export type { SimpleStorage } from "./contracts/SimpleStorage";
+export { SimpleStorage__factory } from "./factories/contracts/SimpleStorage__factory";
 export type { TransferableToken } from "./contracts/Transfer.sol/TransferableToken";
 export { TransferableToken__factory } from "./factories/contracts/Transfer.sol/TransferableToken__factory";

@@ -25,3 +25,4 @@ pnpm-debug.log*
 
 npm-cache
 typechain-types
+cache
