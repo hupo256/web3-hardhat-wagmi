@@ -6,3 +6,4 @@ export { Counter__factory } from "./Counter__factory";
 export { ETHCounter__factory } from "./ETHCounter__factory";
 export { Lock__factory } from "./Lock__factory";
 export { SimpleStorage__factory } from "./SimpleStorage__factory";
+export { Transferable__factory } from "./Transferable__factory";

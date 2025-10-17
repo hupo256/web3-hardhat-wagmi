@@ -110,8 +110,8 @@
       ]
     },
     "/Users/aven/aven/hardhat/contracts/SimpleStorage.sol": {
-      "lastModificationDate": 1760706907556,
-      "contentHash": "ae4e05e1a1e596ff59c3eefd47ec6dd2",
+      "lastModificationDate": 1760708671042,
+      "contentHash": "f52d39592dbdc030346c026621c8356b",
       "sourceName": "contracts/SimpleStorage.sol",
       "solcConfig": {
         "version": "0.8.24",
@@ -143,42 +143,6 @@
       ],
       "artifacts": [
         "SimpleStorage"
-      ]
-    },
-    "/Users/aven/aven/hardhat/contracts/Transfer.sol": {
-      "lastModificationDate": 1760183579450,
-      "contentHash": "26ccc700b1cf4339d1398bc2a44e7569",
-      "sourceName": "contracts/Transfer.sol",
-      "solcConfig": {
-        "version": "0.8.24",
-        "settings": {
-          "optimizer": {
-            "enabled": true,
-            "runs": 200
-          },
-          "evmVersion": "paris",
-          "outputSelection": {
-            "*": {
-              "*": [
-                "abi",
-                "evm.bytecode",
-                "evm.deployedBytecode",
-                "evm.methodIdentifiers",
-                "metadata"
-              ],
-              "": [
-                "ast"
-              ]
-            }
-          }
-        }
-      },
-      "imports": [],
-      "versionPragmas": [
-        "^0.8.0"
-      ],
-      "artifacts": [
-        "TransferableToken"
       ]
     }
   }

@@ -33,6 +33,10 @@ declare module "hardhat/types/runtime" {
       name: "TransferableToken",
       signerOrOptions?: ethers.Signer | FactoryOptions
     ): Promise<Contracts.TransferableToken__factory>;
+    getContractFactory(
+      name: "Transferable",
+      signerOrOptions?: ethers.Signer | FactoryOptions
+    ): Promise<Contracts.Transferable__factory>;
 
     getContractAt(
       name: "Counter",
@@ -59,6 +63,11 @@ declare module "hardhat/types/runtime" {
       address: string | ethers.Addressable,
       signer?: ethers.Signer
     ): Promise<Contracts.TransferableToken>;
+    getContractAt(
+      name: "Transferable",
+      address: string | ethers.Addressable,
+      signer?: ethers.Signer
+    ): Promise<Contracts.Transferable>;
 
     deployContract(
       name: "Counter",
@@ -80,6 +89,10 @@ declare module "hardhat/types/runtime" {
       name: "TransferableToken",
       signerOrOptions?: ethers.Signer | DeployContractOptions
     ): Promise<Contracts.TransferableToken>;
+    deployContract(
+      name: "Transferable",
+      signerOrOptions?: ethers.Signer | DeployContractOptions
+    ): Promise<Contracts.Transferable>;
 
     deployContract(
       name: "Counter",
@@ -106,6 +119,11 @@ declare module "hardhat/types/runtime" {
       args: any[],
       signerOrOptions?: ethers.Signer | DeployContractOptions
     ): Promise<Contracts.TransferableToken>;
+    deployContract(
+      name: "Transferable",
+      args: any[],
+      signerOrOptions?: ethers.Signer | DeployContractOptions
+    ): Promise<Contracts.Transferable>;
 
     // default types
     getContractFactory(

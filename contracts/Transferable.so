@@ -1,11 +1,11 @@
 // SPDX-License-Identifier: MIT
-pragma solidity ^0.8.0;
+pragma solidity ^0.8.24;
 
 /**
- * @title TransferableToken
+ * @title Transferable
  * @dev 一个具有转入转出功能的简单代币合约
  */
-contract TransferableToken {
+contract Transferable {
   string public name;
   string public symbol;
   uint8 public decimals;

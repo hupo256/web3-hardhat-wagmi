@@ -2,7 +2,8 @@
 pragma solidity ^0.8.24;
 
 contract SimpleStorage {
-  uint256 public number;
+  // 初始值为 24
+  uint256 public number = 333;
 
   event ValueChanged(address indexed setter, uint256 newValue);
 

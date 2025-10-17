@@ -3,21 +3,14 @@ import path from "path";
 import { ethers } from "hardhat";
 
 async function main() {
-  const Counter = await ethers.getContractFactory("Counter");
+  const Counter = await ethers.getContractFactory("SimpleStorage");
   const counter = await Counter.deploy();
   await counter.waitForDeployment();
 
   const address = await counter.getAddress();
   console.log("Counter deployed to:", address);
 
-  const artifactsPath = path.join(
-    __dirname,
-    "..",
-    "artifacts",
-    "contracts",
-    "Counter.sol",
-    "Counter.json",
-  );
+  const artifactsPath = path.join(__dirname, "..", "artifacts", "contracts", "SimpleStorage.sol", "SimpleStorage.json");
   const outDir = path.join(__dirname, "..", "frontend", "src", "contracts");
   mkdirSync(outDir, { recursive: true });
 
@@ -27,8 +20,8 @@ async function main() {
     abi: require(artifactsPath).abi,
   };
 
-  writeFileSync(path.join(outDir, "Counter.json"), JSON.stringify(frontendMeta, null, 2), "utf-8");
-  console.log("Wrote frontend ABI at:", path.join(outDir, "Counter.json"));
+  writeFileSync(path.join(outDir, "SimpleStorage.json"), JSON.stringify(frontendMeta, null, 2), "utf-8");
+  console.log("Wrote frontend ABI at:", path.join(outDir, "SimpleStorage.json"));
 }
 
 main().catch((error) => {
