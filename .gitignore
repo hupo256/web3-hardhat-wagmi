@@ -1,7 +1,6 @@
 node_modules
 /dist
 /.vite
-/.cache
 .DS_Store
 # Logs
 logs
@@ -25,4 +24,9 @@ pnpm-debug.log*
 
 npm-cache
 typechain-types
-cache
+
+# Hardhat Build Artifacts
+/artifacts
+
+# Hardhat compilation (v2) support directory
+/cache
