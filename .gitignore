@@ -1,3 +1,9 @@
+# 忽略根目录下的缓存和构建目录
+npm-cache/
+cache/
+artifacts/
+typechain-types/
+.vscode/
 node_modules
 /dist
 /.vite
@@ -25,8 +31,3 @@ pnpm-debug.log*
 npm-cache
 typechain-types
 
-# Hardhat Build Artifacts
-/artifacts
-
-# Hardhat compilation (v2) support directory
-/cache
