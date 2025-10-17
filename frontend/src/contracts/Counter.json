@@ -1,5 +1,5 @@
 {
-  "address": "0xc5a5C42992dECbae36851359345FE25997F5C42d",
+  "address": "0x5FC8d32690cc91D4c39d9d3abcBD16989F875707",
   "abi": [
     {
       "anonymous": false,
@@ -7,7 +7,7 @@
         {
           "indexed": true,
           "internalType": "address",
-          "name": "setter",
+          "name": "caller",
           "type": "address"
         },
         {
@@ -17,12 +17,44 @@
           "type": "uint256"
         }
       ],
-      "name": "ValueChanged",
+      "name": "Decrement",
+      "type": "event"
+    },
+    {
+      "anonymous": false,
+      "inputs": [
+        {
+          "indexed": true,
+          "internalType": "address",
+          "name": "caller",
+          "type": "address"
+        },
+        {
+          "indexed": false,
+          "internalType": "uint256",
+          "name": "newValue",
+          "type": "uint256"
+        }
+      ],
+      "name": "Increment",
+      "type": "event"
+    },
+    {
+      "anonymous": false,
+      "inputs": [
+        {
+          "indexed": true,
+          "internalType": "address",
+          "name": "caller",
+          "type": "address"
+        }
+      ],
+      "name": "Reset",
       "type": "event"
     },
     {
       "inputs": [],
-      "name": "number",
+      "name": "current",
       "outputs": [
         {
           "internalType": "uint256",
@@ -35,26 +67,21 @@
     },
     {
       "inputs": [],
-      "name": "retrieve",
-      "outputs": [
-        {
-          "internalType": "uint256",
-          "name": "",
-          "type": "uint256"
-        }
-      ],
-      "stateMutability": "view",
+      "name": "decrement",
+      "outputs": [],
+      "stateMutability": "nonpayable",
       "type": "function"
     },
     {
-      "inputs": [
-        {
-          "internalType": "uint256",
-          "name": "num",
-          "type": "uint256"
-        }
-      ],
-      "name": "store",
+      "inputs": [],
+      "name": "increment",
+      "outputs": [],
+      "stateMutability": "nonpayable",
+      "type": "function"
+    },
+    {
+      "inputs": [],
+      "name": "reset",
       "outputs": [],
       "stateMutability": "nonpayable",
       "type": "function"

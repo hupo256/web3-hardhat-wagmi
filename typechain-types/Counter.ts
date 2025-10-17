@@ -25,26 +25,55 @@ import type {
 
 export interface CounterInterface extends Interface {
   getFunction(
-    nameOrSignature: "number" | "retrieve" | "store"
+    nameOrSignature: "current" | "decrement" | "increment" | "reset"
   ): FunctionFragment;
 
-  getEvent(nameOrSignatureOrTopic: "ValueChanged"): EventFragment;
+  getEvent(
+    nameOrSignatureOrTopic: "Decrement" | "Increment" | "Reset"
+  ): EventFragment;
 
-  encodeFunctionData(functionFragment: "number", values?: undefined): string;
-  encodeFunctionData(functionFragment: "retrieve", values?: undefined): string;
-  encodeFunctionData(functionFragment: "store", values: [BigNumberish]): string;
+  encodeFunctionData(functionFragment: "current", values?: undefined): string;
+  encodeFunctionData(functionFragment: "decrement", values?: undefined): string;
+  encodeFunctionData(functionFragment: "increment", values?: undefined): string;
+  encodeFunctionData(functionFragment: "reset", values?: undefined): string;
 
-  decodeFunctionResult(functionFragment: "number", data: BytesLike): Result;
-  decodeFunctionResult(functionFragment: "retrieve", data: BytesLike): Result;
-  decodeFunctionResult(functionFragment: "store", data: BytesLike): Result;
+  decodeFunctionResult(functionFragment: "current", data: BytesLike): Result;
+  decodeFunctionResult(functionFragment: "decrement", data: BytesLike): Result;
+  decodeFunctionResult(functionFragment: "increment", data: BytesLike): Result;
+  decodeFunctionResult(functionFragment: "reset", data: BytesLike): Result;
 }
 
-export namespace ValueChangedEvent {
-  export type InputTuple = [setter: AddressLike, newValue: BigNumberish];
-  export type OutputTuple = [setter: string, newValue: bigint];
+export namespace DecrementEvent {
+  export type InputTuple = [caller: AddressLike, newValue: BigNumberish];
+  export type OutputTuple = [caller: string, newValue: bigint];
   export interface OutputObject {
-    setter: string;
+    caller: string;
     newValue: bigint;
+  }
+  export type Event = TypedContractEvent<InputTuple, OutputTuple, OutputObject>;
+  export type Filter = TypedDeferredTopicFilter<Event>;
+  export type Log = TypedEventLog<Event>;
+  export type LogDescription = TypedLogDescription<Event>;
+}
+
+export namespace IncrementEvent {
+  export type InputTuple = [caller: AddressLike, newValue: BigNumberish];
+  export type OutputTuple = [caller: string, newValue: bigint];
+  export interface OutputObject {
+    caller: string;
+    newValue: bigint;
+  }
+  export type Event = TypedContractEvent<InputTuple, OutputTuple, OutputObject>;
+  export type Filter = TypedDeferredTopicFilter<Event>;
+  export type Log = TypedEventLog<Event>;
+  export type LogDescription = TypedLogDescription<Event>;
+}
+
+export namespace ResetEvent {
+  export type InputTuple = [caller: AddressLike];
+  export type OutputTuple = [caller: string];
+  export interface OutputObject {
+    caller: string;
   }
   export type Event = TypedContractEvent<InputTuple, OutputTuple, OutputObject>;
   export type Filter = TypedDeferredTopicFilter<Event>;
@@ -95,44 +124,85 @@ export interface Counter extends BaseContract {
     event?: TCEvent
   ): Promise<this>;
 
-  number: TypedContractMethod<[], [bigint], "view">;
+  current: TypedContractMethod<[], [bigint], "view">;
 
-  retrieve: TypedContractMethod<[], [bigint], "view">;
+  decrement: TypedContractMethod<[], [void], "nonpayable">;
 
-  store: TypedContractMethod<[num: BigNumberish], [void], "nonpayable">;
+  increment: TypedContractMethod<[], [void], "nonpayable">;
+
+  reset: TypedContractMethod<[], [void], "nonpayable">;
 
   getFunction<T extends ContractMethod = ContractMethod>(
     key: string | FunctionFragment
   ): T;
 
   getFunction(
-    nameOrSignature: "number"
+    nameOrSignature: "current"
   ): TypedContractMethod<[], [bigint], "view">;
   getFunction(
-    nameOrSignature: "retrieve"
-  ): TypedContractMethod<[], [bigint], "view">;
+    nameOrSignature: "decrement"
+  ): TypedContractMethod<[], [void], "nonpayable">;
   getFunction(
-    nameOrSignature: "store"
-  ): TypedContractMethod<[num: BigNumberish], [void], "nonpayable">;
+    nameOrSignature: "increment"
+  ): TypedContractMethod<[], [void], "nonpayable">;
+  getFunction(
+    nameOrSignature: "reset"
+  ): TypedContractMethod<[], [void], "nonpayable">;
 
   getEvent(
-    key: "ValueChanged"
+    key: "Decrement"
   ): TypedContractEvent<
-    ValueChangedEvent.InputTuple,
-    ValueChangedEvent.OutputTuple,
-    ValueChangedEvent.OutputObject
+    DecrementEvent.InputTuple,
+    DecrementEvent.OutputTuple,
+    DecrementEvent.OutputObject
+  >;
+  getEvent(
+    key: "Increment"
+  ): TypedContractEvent<
+    IncrementEvent.InputTuple,
+    IncrementEvent.OutputTuple,
+    IncrementEvent.OutputObject
+  >;
+  getEvent(
+    key: "Reset"
+  ): TypedContractEvent<
+    ResetEvent.InputTuple,
+    ResetEvent.OutputTuple,
+    ResetEvent.OutputObject
   >;
 
   filters: {
-    "ValueChanged(address,uint256)": TypedContractEvent<
-      ValueChangedEvent.InputTuple,
-      ValueChangedEvent.OutputTuple,
-      ValueChangedEvent.OutputObject
+    "Decrement(address,uint256)": TypedContractEvent<
+      DecrementEvent.InputTuple,
+      DecrementEvent.OutputTuple,
+      DecrementEvent.OutputObject
     >;
-    ValueChanged: TypedContractEvent<
-      ValueChangedEvent.InputTuple,
-      ValueChangedEvent.OutputTuple,
-      ValueChangedEvent.OutputObject
+    Decrement: TypedContractEvent<
+      DecrementEvent.InputTuple,
+      DecrementEvent.OutputTuple,
+      DecrementEvent.OutputObject
+    >;
+
+    "Increment(address,uint256)": TypedContractEvent<
+      IncrementEvent.InputTuple,
+      IncrementEvent.OutputTuple,
+      IncrementEvent.OutputObject
+    >;
+    Increment: TypedContractEvent<
+      IncrementEvent.InputTuple,
+      IncrementEvent.OutputTuple,
+      IncrementEvent.OutputObject
+    >;
+
+    "Reset(address)": TypedContractEvent<
+      ResetEvent.InputTuple,
+      ResetEvent.OutputTuple,
+      ResetEvent.OutputObject
+    >;
+    Reset: TypedContractEvent<
+      ResetEvent.InputTuple,
+      ResetEvent.OutputTuple,
+      ResetEvent.OutputObject
     >;
   };
 }

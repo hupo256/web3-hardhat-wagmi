@@ -27,16 +27,6 @@ export default function App() {
     },
   });
 
-  console.log("Contract Debug Info:", {
-    address: CONTRACT_ADDRESS,
-    isConnected,
-    chainId: chain?.id,
-    current,
-    isLoading: loadingRead,
-    isError,
-    error: error?.message,
-  });
-
   const { writeContractAsync, isPending, isError: isWriteError, error: writeError } = useWriteContract();
 
   // 添加一个手动读取函数
@@ -82,15 +72,13 @@ export default function App() {
           onClick={handleReadCurrent}
           disabled={loadingRead || !isConnected}
         >
-          {loadingRead ? "读取中..." : "读取 current"}
+          {loadingRead ? "读取中..." : "读取 当前值"}
         </button>
 
-        <span className="px-3 text-base font-medium text-neutral-800">
-          当前值: {current !== undefined ? current?.toString() : "未获取"}
-        </span>
+        <span className="px-3 text-base font-medium text-neutral-800">当前值: {current ? current?.toString() : "未获取"}</span>
 
         <button
-          className="rounded bg-blue-500 px-3 py-1 text-white hover:bg-blue-600 disabled:opacity-50"
+          className="rounded bg-blue-500 px-3 py-1 hover:bg-blue-600 disabled:opacity-50"
           disabled={isPending || !isConnected}
           onClick={async () => {
             try {
@@ -110,7 +98,7 @@ export default function App() {
         </button>
 
         <button
-          className="rounded bg-orange-500 px-3 py-1 text-white hover:bg-orange-600 disabled:opacity-50"
+          className="rounded bg-orange-500 px-3 py-1 hover:bg-orange-600 disabled:opacity-50"
           disabled={isPending || !isConnected}
           onClick={async () => {
             try {
@@ -130,7 +118,7 @@ export default function App() {
         </button>
 
         <button
-          className="rounded bg-red-500 px-3 py-1 text-white hover:bg-red-600 disabled:opacity-50"
+          className="rounded bg-red-500 px-3 py-1 hover:bg-red-600 disabled:opacity-50"
           disabled={isPending || !isConnected}
           onClick={async () => {
             try {

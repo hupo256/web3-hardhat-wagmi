@@ -2,16 +2,33 @@
 pragma solidity ^0.8.24;
 
 contract Counter {
-  uint256 public number;
+  uint256 private _count = 123;
 
-  event ValueChanged(address indexed setter, uint256 newValue);
+  event Increment(address indexed caller, uint256 newValue);
+  event Decrement(address indexed caller, uint256 newValue);
+  event Reset(address indexed caller);
 
-  function store(uint256 num) public {
-    number = num;
-    emit ValueChanged(msg.sender, num);
+  function current() external view returns (uint256) {
+    return _count;
   }
 
-  function retrieve() public view returns (uint256) {
-    return number;
+  function increment() external {
+    unchecked {
+      _count += 1;
+    }
+    emit Increment(msg.sender, _count);
+  }
+
+  function decrement() external {
+    require(_count > 0, "Counter: below zero");
+    unchecked {
+      _count -= 1;
+    }
+    emit Decrement(msg.sender, _count);
+  }
+
+  function reset() external {
+    _count = 123;
+    emit Reset(msg.sender);
   }
 }
