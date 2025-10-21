@@ -9,34 +9,34 @@ const ABI = (counterMeta as { abi: unknown }).abi;
 export default function App() {
   const { address, isConnected, chain } = useAccount();
   const { data: balance } = useBalance({ address, chainId: 31337 });
-  const formattedBalance = balance?.value ? formatEther(balance.value) : "Loading...";
-
+  const { writeContractAsync, isPending, isError: isWriteError, error: writeError } = useWriteContract();
   const {
     data: current,
     refetch,
-    isLoading: loadingRead,
     isError,
     error,
   } = useReadContract({
     address: CONTRACT_ADDRESS,
     abi: ABI as readonly unknown[],
     functionName: "current",
-    // 添加条件，只有在连接时才执行
-    query: {
-      enabled: isConnected && !!CONTRACT_ADDRESS,
-    },
+    query: { enabled: isConnected && !!CONTRACT_ADDRESS },
   });
+  const formattedBalance = balance?.value ? formatEther(balance.value) : "Loading...";
 
-  const { writeContractAsync, isPending, isError: isWriteError, error: writeError } = useWriteContract();
-
-  // 添加一个手动读取函数
-  const handleReadCurrent = async () => {
-    try {
-      await refetch();
-    } catch (err) {
-      console.error("Error reading current value:", err);
-    }
-  };
+  function todoContractWrite(funKey: "increment" | "decrement" | "reset") {
+    writeContractAsync({
+      address: CONTRACT_ADDRESS,
+      abi: ABI as readonly unknown[],
+      functionName: funKey,
+      args: [],
+    })
+      .then(() => {
+        refetch();
+      })
+      .catch((err) => {
+        console.error("Error incrementing:", err);
+      });
+  }
 
   return (
     <div className="w-full px-4 py-8">
@@ -66,75 +66,30 @@ export default function App() {
         </p>
       </div>
 
+      <p className="py-3 text-base font-medium">当前值: {current ? current?.toString() : "未获取"}</p>
       <div className="flex flex-wrap items-center gap-2">
         <button
-          className="rounded border bg-white px-3 py-1 text-neutral-600 hover:bg-neutral-100 disabled:opacity-50"
-          onClick={handleReadCurrent}
-          disabled={loadingRead || !isConnected}
-        >
-          {loadingRead ? "读取中..." : "读取 当前值"}
-        </button>
-
-        <span className="px-3 text-base font-medium text-neutral-800">当前值: {current ? current?.toString() : "未获取"}</span>
-
-        <button
-          className="rounded bg-blue-500 px-3 py-1 hover:bg-blue-600 disabled:opacity-50"
+          className="rounded bg-blue-500 px-3 py-1 text-white hover:bg-blue-600 disabled:opacity-50"
           disabled={isPending || !isConnected}
-          onClick={async () => {
-            try {
-              await writeContractAsync({
-                address: CONTRACT_ADDRESS,
-                abi: ABI as readonly unknown[],
-                functionName: "increment",
-                args: [],
-              });
-              await refetch();
-            } catch (err) {
-              console.error("Error incrementing:", err);
-            }
-          }}
+          onClick={() => todoContractWrite("increment")}
         >
-          {isPending ? "执行中..." : "add ++"}
+          add ++
         </button>
 
         <button
           className="rounded bg-orange-500 px-3 py-1 hover:bg-orange-600 disabled:opacity-50"
           disabled={isPending || !isConnected}
-          onClick={async () => {
-            try {
-              await writeContractAsync({
-                address: CONTRACT_ADDRESS,
-                abi: ABI as readonly unknown[],
-                functionName: "decrement",
-                args: [],
-              });
-              await refetch();
-            } catch (err) {
-              console.error("Error decrementing:", err);
-            }
-          }}
+          onClick={() => todoContractWrite("decrement")}
         >
-          {isPending ? "执行中..." : "minus --"}
+          minus --
         </button>
 
         <button
           className="rounded bg-red-500 px-3 py-1 hover:bg-red-600 disabled:opacity-50"
           disabled={isPending || !isConnected}
-          onClick={async () => {
-            try {
-              await writeContractAsync({
-                address: CONTRACT_ADDRESS,
-                abi: ABI as readonly unknown[],
-                functionName: "reset",
-                args: [],
-              });
-              await refetch();
-            } catch (err) {
-              console.error("Error resetting:", err);
-            }
-          }}
+          onClick={() => todoContractWrite("reset")}
         >
-          {isPending ? "执行中..." : "reset"}
+          reset
         </button>
       </div>
     </div>

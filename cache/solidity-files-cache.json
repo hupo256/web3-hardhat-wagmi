@@ -1,7 +1,7 @@
 {
   "_format": "hh-sol-cache-2",
   "files": {
-    "/Users/aven/aven/hardhat/contracts/Counter.sol": {
+    "/Users/aven/aven/web3/hardhat/contracts/Counter.sol": {
       "lastModificationDate": 1760713136388,
       "contentHash": "9661c7dd12d955f75bbce06ce4161c4d",
       "sourceName": "contracts/Counter.sol",
@@ -37,7 +37,7 @@
         "Counter"
       ]
     },
-    "/Users/aven/aven/hardhat/contracts/ETHCounter.sol": {
+    "/Users/aven/aven/web3/hardhat/contracts/ETHCounter.sol": {
       "lastModificationDate": 1760444391196,
       "contentHash": "2a022b54f0b207cb94169bdf10972c00",
       "sourceName": "contracts/ETHCounter.sol",
@@ -73,7 +73,7 @@
         "ETHCounter"
       ]
     },
-    "/Users/aven/aven/hardhat/contracts/Lock.sol": {
+    "/Users/aven/aven/web3/hardhat/contracts/Lock.sol": {
       "lastModificationDate": 1760709262201,
       "contentHash": "67f0f3f876aa62675aa57d77cf5cd84e",
       "sourceName": "contracts/Lock.sol",
@@ -109,7 +109,7 @@
         "Lock"
       ]
     },
-    "/Users/aven/aven/hardhat/contracts/SimpleStorage.sol": {
+    "/Users/aven/aven/web3/hardhat/contracts/SimpleStorage.sol": {
       "lastModificationDate": 1760708671042,
       "contentHash": "f52d39592dbdc030346c026621c8356b",
       "sourceName": "contracts/SimpleStorage.sol",
